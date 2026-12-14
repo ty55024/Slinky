@@ -13,6 +13,8 @@
 #include "slinky/platform.h"
 
 FN(int, windows_key_to_client_key, (unsigned long long vk));   // Windows virtual key -> client key code (0 = unmapped)
+// the GUI module's descriptor: +0x14 is its enabled byte (is the window open?)
+extern "C" char *ptr_to_gui_module_descriptor;
 
 // ---- kernel32 lookups ----
 extern "C" HMODULE kernel32_lookups(const char *module) { return GetModuleHandleA(module); }
